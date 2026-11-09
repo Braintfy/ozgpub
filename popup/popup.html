@@ -14,8 +14,10 @@
       <a id="btnBuyPro" class="buy-pro-btn" href="https://codefic.ru/#pricing" target="_blank">Купить PRO</a>
       <button id="btnHelp" class="btn-help" type="button" aria-haspopup="dialog" aria-controls="helpModal">Помощь</button>
       <span id="versionBadge" class="version" title="Текущая версия">v…</span>
+      <button id="btnCheckUpdate" class="btn-ghost-icon" type="button" title="Проверить обновления" aria-label="Проверить обновления">⟳</button>
     </div>
   </header>
+  <p id="updateCheckStatus" class="settings-desc hidden" role="status"></p>
 
   <!-- Баннер обновления — появляется если есть новая версия -->
   <div id="updateBanner" class="update-banner hidden">
@@ -35,7 +37,7 @@
     <div class="update-banner-body">
       <span class="update-banner-icon">🎉</span>
       <span>Обновлено до <b id="whatsNewVersion">—</b> — <span id="whatsNewText"></span><a href="https://codefic.ru/#changelog" target="_blank" rel="noopener">Подробнее</a>.
-        <br><b>После обновления ключ, возможно, придётся ввести заново</b> (Настройки → лицензия). Если пишет «лимит устройств» — напишите в <a href="https://t.me/firadex" target="_blank" rel="noopener">t.me/firadex</a>, освободим или добавим слот.
+        <br>Код, сохранённый в расширении, проверится автоматически. Если старая версия уже удалила код, введите его из письма в Настройках. При ошибке «лимит устройств» — напишите в <a href="https://t.me/firadex" target="_blank" rel="noopener">t.me/firadex</a>.
         <!-- v5.9.68: накопительный дайджест. Свёрнут по умолчанию — иначе
              баннер занял бы весь экран popup. Содержимое рисует popup.js
              через createElement/textContent. -->
@@ -323,6 +325,10 @@
         <span class="trial-info-icon">⏳</span>
         <span>Пробный период: осталось <b id="trialDaysLeftText">—</b></span>
       </div>
+      <div id="licenseRecoveryBlock" class="hidden" role="status">
+        <p id="licenseRecoveryText" class="settings-desc">Код сохранён. PRO включится после подтверждения сервера.</p>
+        <button id="btnRetryLicense" class="btn btn-small" type="button">Проверить снова</button>
+      </div>
       <div id="licenseInputBlock">
         <button id="btnActivateTrial" class="btn-trial hidden">…</button><!-- текст ставит popup.js из TRIAL_CTA_TEXT -->
 
@@ -349,6 +355,7 @@
           <span id="licenseCodeDisplay" class="license-code-display"></span>
           <button id="btnDeactivateLicense" class="btn btn-small btn-danger-sm">Деактивировать</button>
         </div>
+        <p id="licenseOfflineInfo" class="settings-desc hidden"></p>
         <div id="licenseDiagBox" class="license-diag hidden"></div>
       </div>
     </section>
