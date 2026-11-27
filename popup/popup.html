@@ -122,7 +122,7 @@
           <input type="checkbox" id="cheaperOnlyEnabled" aria-describedby="cheaperOnlyHint">
           <span class="opt-row-title">В жалобы — только дешевле моего товара</span>
         </label>
-        <span id="cheaperOnlyHint" class="opt-row-note opt-row-note--indent">Порог = цена вашего товара + процент ниже. Карточки дороже порога остаются в результатах, но в жалобы не переносятся. Карточки без цены переносятся всегда. К списку SKU, загруженному из файла, фильтр не применяется — в файле нет цен.</span>
+        <span id="cheaperOnlyHint" class="opt-row-note opt-row-note--indent">Порог — цена вашего товара плюс допуск ниже. Карточки дороже порога останутся в результатах, но в жалобы не перенесутся; карточки без цены переносятся всегда. К списку из XLSX фильтр не применяется — в файле нет цен.</span>
         <div class="field hidden" id="cheaperOnlyPercentField">
           <label class="field-label" for="cheaperOnlyPercent">Допуск к цене моего товара, %</label>
           <input type="number" id="cheaperOnlyPercent" min="0" max="500" step="1" value="30" inputmode="numeric">
@@ -169,7 +169,7 @@
         <div class="hint-banner hint-info hint-compact" data-hint-host="multi_batch">
           <div class="hint-banner-body">
             <span class="hint-banner-icon">💡</span>
-            <span>«📨 В жалобы» заменяет список во вкладке Жалобы. «➕ В жалобы» — мультисборка: сканируйте артикулы по одному и добавляйте порциями, указывая для каждой свой товар — привязки сохранятся, а в «Списке жалоб» каждая порция станет отдельной группой.</span>
+            <span>«📨 В жалобы» заменяет список во вкладке «Жалобы», «➕ В жалобы» — добавляет к нему. Так список можно собирать порциями: у каждой порции свой ваш товар, и в «Списке жалоб» она станет отдельной группой.</span>
           </div>
           <button class="hint-close" data-hint="multi_batch" title="Скрыть">✕</button>
         </div>
@@ -209,7 +209,7 @@
       <div class="opt-group-title">Цены ваших товаров</div>
       <div class="opt-group-body">
         <p class="opt-row-note">Введите SKU по одному на строку, загрузите файл «Цены товаров» или возьмите товары из сохранённого каталога.</p>
-        <p class="opt-row-note">Цены зависят от текущего покупательского сеанса Ozon, региона и условий банка. Если регион не подтверждён, поле остаётся пустым; точный адрес не сохраняется.</p>
+        <p class="opt-row-note">Цены — как их видит покупатель в вашем браузере: зависят от региона и условий банка. Если регион не определился, поле останется пустым; ваш адрес не сохраняется.</p>
         <label class="field-label" for="priceSkuInput">SKU товаров</label>
         <textarea id="priceSkuInput" rows="5" placeholder="1234567890&#10;9876543210"></textarea>
         <div class="opt-actions-row">
@@ -303,16 +303,12 @@
       <button id="btnClearHistory" class="btn btn-danger btn-clear-action">Очистить историю</button>
     </div>
     <div id="historyContainer">
-      <div class="empty-state">Нет сохранённых сессий</div>
+      <div class="empty-state">Сохранённых сборов пока нет. Они появятся здесь после «Найти конкурентов».</div>
     </div>
   </main>
 
   <!-- Таб: Настройки -->
   <main id="tabSettings" class="tab-content">
-    <div class="settings-section-label">Сбор
-      <button id="btnShowSettingsHints" class="btn-show-hints hidden">💡 Показать подсказки</button>
-    </div>
-
     <section class="settings-group opt-group opt-group--flat">
       <div class="opt-group-title">Лицензия PRO</div>
       <div>
@@ -360,13 +356,18 @@
       </div>
     </section>
 
+    <!-- 26.11: подпись «Сбор» стоит после лицензии — лицензия к сбору не относится. -->
+    <div class="settings-section-label">Сбор
+      <button id="btnShowSettingsHints" class="btn-show-hints hidden">💡 Показать подсказки</button>
+    </div>
+
     <section class="settings-group opt-group opt-group--flat">
       <div class="opt-group-title">Исключения при сборе</div>
       <div class="opt-group-body">
         <div class="hint-banner hint-info hint-compact" data-hint-host="exclusions">
           <div class="hint-banner-body">
             <span class="hint-banner-icon">💡</span>
-            <span>Продавцы из этого списка будут исключены из результатов сканирования. По одному на строку (точное или частичное совпадение названия).</span>
+            <span>Эти продавцы не попадут в результаты сканирования. По одному на строку; достаточно части названия.</span>
           </div>
           <button class="hint-close" data-hint="exclusions" title="Скрыть">✕</button>
         </div>
@@ -386,7 +387,7 @@
           <input type="checkbox" id="cardPickerEnabled" checked aria-describedby="cardPickerHint">
           <span class="opt-row-title">Показывать кнопки на карточках товаров</span>
         </label>
-        <span id="cardPickerHint" class="opt-row-note opt-row-note--indent">Сверху каждой карточки в каталоге и поиске <b>www.ozon.ru</b> видна полоска с артикулом: клик по номеру копирует его, а наведение на карточку разворачивает кнопки «➕ в скан» и «⚑ в жалобы». В углу выдачи — кнопка «🛡 Собрать страницу»: забирает артикулы всех карточек разом. Расширение только читает ссылки карточек и ничего не нажимает на странице Ozon. Этот выключатель управляет и полосками, и кнопкой; на уже открытых вкладках Ozon изменение применяется в течение минуты.</span>
+        <span id="cardPickerHint" class="opt-row-note opt-row-note--indent">На карточках в каталоге и поиске <b>www.ozon.ru</b> появится полоска с артикулом. Клик по номеру копирует его, наведение на карточку показывает кнопки «➕ в скан» и «⚑ в жалобы». В углу выдачи — кнопка «🛡 Собрать страницу»: забирает артикулы всех карточек сразу. Расширение только читает ссылки и ничего не нажимает на Ozon. На открытых вкладках изменение применится в течение минуты.</span>
       </div>
     </section>
 
@@ -396,7 +397,7 @@
         <div class="hint-banner hint-info hint-compact" data-hint-host="delay">
           <div class="hint-banner-body">
             <span class="hint-banner-icon">💡</span>
-            <span>Интервал между SKU (мс). Рекомендация: 2000-3000 для 5-20 SKU, 4000-5000 для 50+.</span>
+            <span>Пауза между артикулами в миллисекундах (1000 мс = 1 секунда). Для 5–20 SKU хватит 2000–3000, для 50 и больше — 4000–5000.</span>
           </div>
           <button class="hint-close" data-hint="delay" title="Скрыть">✕</button>
         </div>
@@ -411,17 +412,9 @@
 
     <div class="settings-section-label">Жалобы</div>
 
-    <!-- v5.9.62: одно значение с полем на вкладке Жалобы, общий storage-ключ -->
-    <section class="settings-group opt-group opt-group--flat" id="brandNameSettingsSection">
-      <div class="opt-group-title">Название бренда</div>
-      <div class="opt-group-body">
-        <div class="field">
-          <label class="field-label" for="brandNameSettingsInput">Бренд для пути «Мой бренд»</label>
-          <input type="text" id="brandNameSettingsInput" placeholder="Например: Restoremind" maxlength="120" aria-describedby="brandNameHintSettings">
-          <span id="brandNameHintSettings" class="opt-row-note">Ozon спрашивает название бренда в ветке «Использование моего бренда». Пишите точно как в разделе Товары → Документы на бренды. Бот отвечает, что документы на бренд уже загружены в ЛК — загрузите их заранее.</span>
-        </div>
-      </div>
-    </section>
+    <!-- 25.11 (фаза 2): название бренда, общие и персональные доказательства и
+         режимы подачи живут только во вкладке «Жалобы» (storage-ключи прежние). -->
+    <p class="opt-row-note settings-moved-note">Название бренда, доказательства и режимы подачи настраиваются во вкладке «Жалобы» (персональные файлы и режимы — в блоке «Дополнительно»).</p>
 
     <section class="settings-group opt-group opt-group--flat">
       <div class="opt-group-title">Магазины-исключения</div>
@@ -429,7 +422,7 @@
         <div class="hint-banner hint-info hint-compact" data-hint-host="complaint_exclusions">
           <div class="hint-banner-body">
             <span class="hint-banner-icon">🛡️</span>
-            <span>Магазины из этого списка НЕ будут получать жалобы при нажатии «В жалобы». По одному на строку (частичное совпадение названия). По умолчанию <b>Ozon</b>, <b>Ozon Беларусь</b>, <b>ООО «Интернет Решения»</b> пропускаются автоматически — их можно отключить ниже.</span>
+            <span>На эти магазины жалобы не переносятся кнопкой «В жалобы». По одному на строку; достаточно части названия. <b>Ozon</b>, <b>Ozon Беларусь</b> и <b>ООО «Интернет Решения»</b> пропускаются всегда — это можно отключить ниже.</span>
           </div>
           <button class="hint-close" data-hint="complaint_exclusions" title="Скрыть">✕</button>
         </div>
@@ -453,7 +446,7 @@
         <div class="hint-banner hint-info hint-compact" data-hint-host="saved_parents">
           <div class="hint-banner-body">
             <span class="hint-banner-icon">⭐</span>
-            <span>Каталог ваших товаров: подставляется одним кликом по <b>⭐</b> — в зоне «➕ Добавить артикулы», в меню группы «⋯» и в кнопке «Собрать страницу» на Ozon. Пополняется сам — при импорте XLSX, переносе из Сканирования и запуске жалоб. Здесь можно поправить руками: по строке <b>SKU;название</b>. У товаров, которых не было в наличии, вместо названия стоит «(не было в наличии)».</span>
+            <span>Список ваших товаров. Выбирается одним кликом по <b>⭐</b> — при добавлении артикулов, в меню группы «⋯» и в «Собрать страницу» на Ozon. Пополняется сам: из файла XLSX, из Сканирования и при запуске жалоб. Поправить вручную можно здесь — по строке <b>SKU;название</b>. Пометка «(не было в наличии)» — товара не было в продаже, когда собиралось название.</span>
           </div>
           <button class="hint-close" data-hint="saved_parents" title="Скрыть">✕</button>
         </div>
@@ -473,78 +466,6 @@
       </div>
     </section>
 
-    <section class="settings-group opt-group opt-group--flat" id="multiEvidenceSettingsSection">
-      <div class="opt-group-title">Мультидоказательства</div>
-      <div class="opt-group-body">
-        <div class="hint-banner hint-info hint-compact" data-hint-host="multi_evidence">
-          <div class="hint-banner-body">
-            <span class="hint-banner-icon">📎</span>
-            <span>Бот берёт отсюда общий набор доказательств. В режиме «Отправлять несколько» все подходящие файлы прикрепляются одним сообщением. Если для родительского SKU настроен персональный набор ниже, используется только он.</span>
-          </div>
-          <button class="hint-close" data-hint="multi_evidence" title="Скрыть">✕</button>
-        </div>
-        <div class="opt-summary-row">
-          <div>
-            <div class="multi-evidence-settings-title">Общий набор</div>
-            <div id="settingsComplaintEvidenceSummary" class="multi-evidence-summary">Файлы не добавлены</div>
-          </div>
-          <button id="btnAddCommonEvidenceSettings" class="btn btn-small">＋ Добавить файлы</button>
-        </div>
-        <div id="settingsComplaintFileList" class="file-list hidden"></div>
-      </div>
-    </section>
-
-    <section class="settings-group opt-group opt-group--flat" id="evidenceSection">
-      <div class="opt-group-title">Доказательства по SKU</div>
-      <div class="opt-group-body">
-        <div class="hint-banner hint-info hint-compact" data-hint-host="evidence_mode">
-          <div class="hint-banner-body">
-            <span class="hint-banner-icon">💡</span>
-            <span><b>Два режима:</b> «По SKU → файлы» — указываете свой SKU, добавляете файлы (раньше так и было). «По файлу → SKU» — загружаете файл один раз и перечисляете список SKU, к которым он подходит. Бот сам подберёт нужный файл. Если бот в чате попросит дополнительные доказательства — следующие файлы из набора будут отправлены автоматически. <b>Данные обоих режимов хранятся раздельно</b> — при переключении ничего не теряется, можно вернуться обратно.</span>
-          </div>
-          <button class="hint-close" data-hint="evidence_mode" title="Скрыть">✕</button>
-        </div>
-        <div class="hint-banner hint-warning hint-compact">
-          <div class="hint-banner-body">
-            <span class="hint-banner-icon">⚠</span>
-            <span>Доказательства сохраняются внутри текущей установки расширения. Если после обновления загрузить новую распакованную папку и Chrome выдаст другой ID расширения, старые файлы будут недоступны и их нужно добавить заново.</span>
-          </div>
-        </div>
-        <div class="opt-group-body">
-          <label class="opt-row">
-            <input type="radio" name="evidenceMode" value="sku_first" checked>
-            <span>
-              <span class="opt-row-title">По SKU → файлы</span>
-              <span class="opt-row-note">по умолчанию</span>
-            </span>
-          </label>
-          <label class="opt-row">
-            <input type="radio" name="evidenceMode" value="file_first">
-            <span><span class="opt-row-title">По файлу → список SKU</span></span>
-          </label>
-        </div>
-
-        <!-- Режим 1: SKU → файлы (старый UI) -->
-        <div id="evidenceSkuFirstUI">
-          <div class="opt-actions-row">
-            <input type="text" id="skuFileSkuInput" placeholder="Ваш SKU (11-значный)" class="input-license input-sku-narrow">
-            <button id="btnAddSkuFile" class="btn btn-small">＋ Добавить</button>
-          </div>
-          <input type="file" id="skuFileInput" multiple accept="image/*,video/*,.pdf,.doc,.docx" class="is-hidden-input">
-          <div id="skuFilesList" class="sku-files-list hidden"></div>
-        </div>
-
-        <!-- Режим 2: файл → список SKU (v5.9.20) -->
-        <div id="evidenceFileFirstUI" class="hidden">
-          <div class="opt-actions-row">
-            <button id="btnAddFileFirst" class="btn btn-small">📎 Добавить файл</button>
-            <span class="opt-row-note">Файлы до 45 MB</span>
-          </div>
-          <input type="file" id="fileFirstInput" accept="image/*,video/*,.pdf,.doc,.docx" class="is-hidden-input">
-          <div id="fileFirstList" class="file-first-list hidden"></div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- Таб: Жалобы (PRO) -->
@@ -561,7 +482,7 @@
     <div id="instructionHint" class="hint-banner hint-info">
       <div class="hint-banner-body">
         <span class="hint-banner-icon">💡</span>
-        <span>Бот сам откроет <a href="https://seller.ozon.ru/app/messenger/?group=support_v2" target="_blank" class="link-ozon">чат поддержки</a>, введёт артикулы и отправит настроенные доказательства выбранным способом. Для первых 2–3 SKU рекомендуется включить «Тест».</span>
+        <span>Бот сам откроет <a href="https://seller.ozon.ru/app/messenger/?group=support_v2" target="_blank" class="link-ozon">чат поддержки</a>, введёт артикулы и отправит ваши доказательства. Для первых 2–3 SKU включите «Тест-паузы» в блоке «Дополнительно».</span>
       </div>
       <button class="hint-close" data-hint="instruction" title="Скрыть">✕</button>
     </div>
@@ -618,13 +539,11 @@
       </div>
     </section>
 
-    <!-- Настройки подачи -->
-    <section class="opt-group">
-      <div class="opt-group-title">Параметры подачи</div>
-      <!-- v5.9.67: две колонки — на 740px однорядный список опций читался
-           как «растянутый». Колонки схлопываются в одну при узком окне. -->
+    <!-- 25.11 (фаза 2): на основном экране только тип жалобы (+бренд).
+         Тест, пакетная отправка, повтор файла, группы BETA и режим file_first —
+         в свёрнутом «Дополнительно» ниже; id и storage-ключи прежние. -->
+    <section class="opt-group" id="complaintTypeSection">
       <div class="opt-group-body opt-cols">
-        <div class="opt-col">
         <div class="field">
           <label class="field-label" for="complaintType">Тип жалобы</label>
           <select id="complaintType" class="input-select" title="Тип жалобы — выбор навигационного пути в чате поддержки Ozon" data-help="Ветки «Мой контент» и «Мой бренд» могут отличаться от привычного пути плагиата; сначала проверьте 2–3 SKU.">
@@ -639,49 +558,6 @@
           <input type="text" id="brandNameInput" placeholder="Например: Restoremind" maxlength="120" aria-describedby="brandNameHintComplaint">
           <span id="brandNameHintComplaint" class="opt-row-note">Точно как в разделе Товары → Документы на бренды. Бот ответит, что документы на бренд загружены в ЛК — загрузите их заранее.</span>
         </div>
-        </div>
-        <div class="opt-col">
-        <label class="opt-row">
-          <input type="checkbox" id="complaintSafetyPausesEnabled" aria-describedby="complaintSafetyPausesHint" data-help="«Тест» отправляет реальные жалобы и включает паузы при локальных ошибках.">
-          <span class="opt-row-title">Тест</span>
-        </label>
-        <span id="complaintSafetyPausesHint" class="opt-row-note opt-row-note--indent">Прогоните 2–3 SKU: жалобы реальные, но при локальной ошибке бот встанет на паузу для проверки. Критические защиты работают всегда.</span>
-        <label class="opt-row">
-          <input type="checkbox" id="complaintEvidenceBatchEnabled" aria-describedby="complaintEvidenceBatchHint">
-          <span class="opt-row-title">Отправлять несколько</span>
-        </label>
-        <span id="complaintEvidenceBatchHint" class="opt-row-note opt-row-note--indent">Все подходящие доказательства уходят одним сообщением. Персональный набор родительского SKU в приоритете.</span>
-        <label class="opt-row">
-          <input type="checkbox" id="complaintEvidenceRepeatOnce" aria-describedby="complaintEvidenceRepeatHint">
-          <span class="opt-row-title">Повторить последний файл один раз</span>
-        </label>
-        <span id="complaintEvidenceRepeatHint" class="opt-row-note opt-row-note--indent">После нового запроса Ozon, когда других файлов нет. Передача оператору не гарантируется.</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="opt-group" id="complaintGroupsSection">
-      <div class="opt-group-title">Несколько товаров в одном обращении · BETA</div>
-      <div class="opt-group-body">
-        <label class="opt-row"><input id="complaintGroupsEnabled" type="checkbox" data-help="BETA: после настройки покажем предпросмотр состава обращений и файлов."><span class="opt-row-title">Сгруппировать жалобы</span></label>
-        <span class="opt-row-note opt-row-note--indent">По умолчанию выключено. Работает для путей «Мой контент» и «Мой бренд». Перед запуском покажем состав каждого обращения и доказательства. Сначала проверьте на 2–3 SKU.</span>
-        <div id="complaintGroupFields" class="opt-col hidden">
-          <div class="field">
-            <label class="field-label" for="complaintGroupMode">Объединять</label>
-            <select id="complaintGroupMode" class="input-select">
-              <option value="parent">Только одного моего товара</option>
-              <option value="parents">Несколько моих товаров</option>
-              <option value="seller">По продавцу</option>
-            </select>
-          </div>
-          <div id="complaintParentLimitWrap" class="field hidden">
-            <label class="field-label" for="complaintGroupParentLimit">Моих товаров в обращении, максимум</label>
-            <input id="complaintGroupParentLimit" class="input-number" type="number" min="1" max="25" value="3">
-          </div>
-          <label class="opt-row"><input id="complaintGroupAutoFallback" type="checkbox" checked><span class="opt-row-title">При автоматическом решении по первому SKU продолжить остаток поштучно</span></label>
-          <span class="opt-row-note opt-row-note--indent">Если выключено, остальные SKU останутся «Не подано». При неизвестном исходе отправки пакет ждёт ручной проверки.</span>
-          <span class="opt-row-note">Для «Моего контента» бренд можно указать в поле выше: товары разных брендов разделяются. Если бренд неизвестен, товары разных ваших SKU не объединяются автоматически.</span>
-        </div>
       </div>
     </section>
 
@@ -689,7 +565,7 @@
     <div id="betaWarning" class="hint-banner hint-info hint-compact hidden">
       <div class="hint-banner-body">
         <span class="hint-banner-icon">💡</span>
-        <span>Путь через «Товары и Цены → Контроль качества». При серии ошибок подряд бот сделает паузу и попросит подтверждение.</span>
+        <span>Бот пойдёт по пути «Товары и цены → Контроль качества». Если несколько SKU подряд не получатся, он встанет на паузу и попросит вас проверить.</span>
       </div>
     </div>
 
@@ -700,7 +576,7 @@
         <div class="hint-banner hint-info hint-compact" data-hint-host="evidence">
           <div class="hint-banner-body">
             <span class="hint-banner-icon">💡</span>
-            <span><b>Общий пул доказательств</b> — прикрепится ко всем SKU, для которых нет <i>персональных</i> файлов в Настройках (блок «Доказательства по SKU»). Если у вашего SKU есть персональные файлы, бот использует <b>именно их</b>, а общий пул игнорирует. Если нет ни тех ни других, бот пропустит жалобу и покажет причину в списке ошибок.</span>
+            <span><b>Общие файлы</b> уходят по всем SKU, у которых нет своих, персональных файлов. Если у вашего SKU есть свои файлы — бот отправит <b>именно их</b>. Если файлов нет совсем, жалоба по SKU не уйдёт, причина будет в итоге. Свои файлы — в «Дополнительно» → «Доказательства по SKU».</span>
           </div>
           <button class="hint-close" data-hint="evidence" title="Скрыть">✕</button>
         </div>
@@ -713,39 +589,136 @@
           <span id="complaintEvidenceSummary" class="multi-evidence-summary">Общий набор не добавлен</span>
           <button id="btnAddComplaintEvidence" class="btn btn-small hidden" title="Добавить ещё доказательства">＋ Добавить файлы</button>
         </div>
-        <button id="btnGoToEvidenceSettings" class="link-inline" title="Открыть расширенные настройки доказательств">⚙ Расширенные настройки доказательств →</button>
+        <button id="btnGoToEvidenceSettings" class="link-inline" title="Открыть персональные файлы по SKU в блоке «Дополнительно»">⚙ Персональные файлы по SKU →</button>
       </div>
     </section>
 
-    <div id="complaintAuditAccess" class="opt-actions-row">
-      <button id="btnComplaintAudits" class="btn btn-secondary btn-clear-action" type="button">Сбросить ошибки / начать заново</button>
-      <button id="btnComplaintClear" class="btn btn-danger btn-clear-action" type="button" aria-describedby="complaintClearHint">Очистить сессию</button>
-    </div>
-    <p id="complaintClearHint" class="opt-row-note complaint-clear-hint">Очистка сессии доступна после остановки бота.</p>
+    <!-- 25.11 (фаза 2): редкие настройки свёрнуты. Только размещение: id,
+         обработчики и storage-ключи переключателей прежние. Раскрытие —
+         отдельный ключ `complaintAdvancedOpen`. -->
+    <details id="complaintAdvanced" class="opt-group complaint-advanced">
+      <summary class="opt-group-title">Дополнительно</summary>
+      <div class="opt-group-body">
+        <div class="advanced-sub">
+          <label class="opt-row">
+            <input type="checkbox" id="complaintSafetyPausesEnabled" aria-describedby="complaintSafetyPausesHint" data-help="«Тест» отправляет реальные жалобы и включает паузы при локальных ошибках.">
+            <span class="opt-row-title">Тест-паузы</span>
+          </label>
+          <span id="complaintSafetyPausesHint" class="opt-row-note opt-row-note--indent">Для первых 2–3 SKU: жалобы реальные, но при локальной ошибке бот встанет на паузу для проверки. Критические защиты работают всегда.</span>
+          <label class="opt-row">
+            <input type="checkbox" id="complaintEvidenceBatchEnabled" aria-describedby="complaintEvidenceBatchHint">
+            <span class="opt-row-title">Отправлять несколько файлов одним сообщением</span>
+          </label>
+          <span id="complaintEvidenceBatchHint" class="opt-row-note opt-row-note--indent">Все подходящие доказательства уходят одним сообщением. Персональный набор родительского SKU в приоритете.</span>
+          <label class="opt-row">
+            <input type="checkbox" id="complaintEvidenceRepeatOnce" aria-describedby="complaintEvidenceRepeatHint">
+            <span class="opt-row-title">Повторить последний файл один раз</span>
+          </label>
+          <span id="complaintEvidenceRepeatHint" class="opt-row-note opt-row-note--indent">После нового запроса Ozon, когда других файлов нет. Передача оператору не гарантируется.</span>
+        </div>
+
+        <section class="advanced-sub" id="complaintGroupsSection">
+          <div class="advanced-sub-title">Несколько товаров в одном обращении · BETA</div>
+          <label class="opt-row"><input id="complaintGroupsEnabled" type="checkbox" data-help="BETA: после настройки покажем предпросмотр состава обращений и файлов."><span class="opt-row-title">Сгруппировать жалобы</span></label>
+          <span class="opt-row-note opt-row-note--indent">По умолчанию выключено. Работает для путей «Мой контент» и «Мой бренд». Перед запуском покажем состав каждого обращения и доказательства. Сначала проверьте на 2–3 SKU.</span>
+          <div id="complaintGroupFields" class="opt-col hidden">
+            <div class="field">
+              <label class="field-label" for="complaintGroupMode">Объединять</label>
+              <select id="complaintGroupMode" class="input-select">
+                <option value="parent">Только одного моего товара</option>
+                <option value="parents">Несколько моих товаров</option>
+                <option value="seller">По продавцу</option>
+              </select>
+            </div>
+            <div id="complaintParentLimitWrap" class="field hidden">
+              <label class="field-label" for="complaintGroupParentLimit">Моих товаров в обращении, максимум</label>
+              <input id="complaintGroupParentLimit" class="input-number" type="number" min="1" max="25" value="3">
+            </div>
+            <label class="opt-row"><input id="complaintGroupAutoFallback" type="checkbox" checked><span class="opt-row-title">При автоматическом решении по первому SKU продолжить остаток поштучно</span></label>
+            <span class="opt-row-note opt-row-note--indent">Если выключено, остальные SKU останутся «Не подано». При неизвестном исходе отправки пакет ждёт ручной проверки.</span>
+            <span class="opt-row-note">Для «Моего контента» бренд можно указать в поле «Название бренда» рядом с типом жалобы: товары разных брендов разделяются. Если бренд неизвестен, товары разных ваших SKU не объединяются автоматически.</span>
+          </div>
+        </section>
+
+        <section class="advanced-sub" id="evidenceSection">
+          <div class="advanced-sub-title">Доказательства по SKU</div>
+          <div class="hint-banner hint-info hint-compact" data-hint-host="evidence_mode">
+            <div class="hint-banner-body">
+              <span class="hint-banner-icon">💡</span>
+              <span><b>Два способа:</b> «По SKU → файлы» — указываете свой SKU и добавляете к нему файлы. «По файлу → список SKU» — загружаете файл один раз и перечисляете SKU, к которым он подходит. <b>Способы хранятся отдельно</b> — при переключении ничего не теряется.</span>
+            </div>
+            <button class="hint-close" data-hint="evidence_mode" title="Скрыть">✕</button>
+          </div>
+          <span class="opt-row-note">Файлы хранятся в этой установке расширения. Если Chrome выдаст расширению другой ID (новая распакованная папка), файлы нужно добавить заново.</span>
+          <label class="opt-row">
+            <input type="radio" name="evidenceMode" value="sku_first" checked>
+            <span>
+              <span class="opt-row-title">По SKU → файлы</span>
+              <span class="opt-row-note">по умолчанию</span>
+            </span>
+          </label>
+          <label class="opt-row">
+            <input type="radio" name="evidenceMode" value="file_first">
+            <span><span class="opt-row-title">По файлу → список SKU</span></span>
+          </label>
+
+          <!-- Режим 1: SKU → файлы -->
+          <div id="evidenceSkuFirstUI">
+            <div class="opt-actions-row">
+              <input type="text" id="skuFileSkuInput" placeholder="Ваш SKU (11-значный)" class="input-license input-sku-narrow">
+              <button id="btnAddSkuFile" class="btn btn-small">＋ Добавить</button>
+            </div>
+            <input type="file" id="skuFileInput" multiple accept="image/*,video/*,.pdf,.doc,.docx" class="is-hidden-input">
+            <div id="skuFilesList" class="sku-files-list hidden"></div>
+          </div>
+
+          <!-- Режим 2: файл → список SKU (v5.9.20) -->
+          <div id="evidenceFileFirstUI" class="hidden">
+            <div class="opt-actions-row">
+              <button id="btnAddFileFirst" class="btn btn-small">📎 Добавить файл</button>
+              <span class="opt-row-note">Файлы до 45 MB</span>
+            </div>
+            <input type="file" id="fileFirstInput" accept="image/*,video/*,.pdf,.doc,.docx" class="is-hidden-input">
+            <div id="fileFirstList" class="file-first-list hidden"></div>
+          </div>
+        </section>
+
+        <!-- TODO phase3: remove — сброс через supportResetComplaintRun заменяют
+             «Подать снова» / «Очистить» в блоке «Требуют проверки». -->
+        <div class="advanced-sub" id="complaintAuditAccess">
+          <div class="advanced-sub-title">Аварийный сброс</div>
+          <div class="opt-actions-row">
+            <button id="btnComplaintAudits" class="btn btn-small" type="button">Сбросить прошлый запуск…</button>
+          </div>
+          <span class="opt-row-note">Нужен редко: останавливает прежнюю команду бота и позволяет начать список заново.</span>
+        </div>
+      </div>
+    </details>
+
     <!-- Управление -->
-    <div class="complaint-controls">
+    <div class="complaint-controls complaint-controls--main">
       <button id="btnComplaintStart" class="btn btn-primary btn-start" data-help="Запускает отправку реальных жалоб в чат поддержки. Убедитесь, что файлы и родительские SKU верны.">📨 Начать</button>
       <button id="btnComplaintPause" class="btn btn-icon btn-secondary" disabled title="Пауза">⏸</button>
-      <button id="btnComplaintStop" class="btn btn-icon btn-danger" disabled title="Стоп">⏹</button>
+      <button id="btnComplaintStop" class="btn btn-danger btn-stop" disabled title="Стоп">⏹ Стоп</button>
     </div>
 
     <p id="complaintControlsReason" class="opt-row-note control-reason" role="status">Пауза и Стоп доступны после запуска; для отправки нужен PRO и готовые доказательства.</p>
-    <!-- Статус + прогресс -->
+    <!-- Статус + прогресс: одна полоса «Сейчас: SKU X» -->
     <div id="complaintStatus" class="complaint-status hidden">
       <div class="complaint-status-header">
         <span id="complaintStatusIcon" class="status-icon">⏳</span>
         <span id="complaintStatusText">Ожидание</span>
       </div>
       <div id="complaintHint" class="complaint-hint hidden"></div>
-    </div>
-
-    <div id="complaintProgressWrap" class="hidden">
-      <div class="progress-text">
-        <span id="complaintProgressCurrent">0</span>/<span id="complaintProgressTotal">0</span> жалоб
-        <span id="complaintProgressPercent" class="progress-pct">0%</span>
-      </div>
-      <div class="progress-bar">
-        <div id="complaintProgressFill" class="progress-fill"></div>
+      <div id="complaintProgressWrap" class="complaint-progress hidden">
+        <div class="progress-text">
+          <span id="complaintProgressNow" class="progress-now"></span>
+          <span><span id="complaintProgressCurrent">0</span>/<span id="complaintProgressTotal">0</span></span>
+          <span id="complaintProgressPercent" class="progress-pct">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div id="complaintProgressFill" class="progress-fill"></div>
+        </div>
       </div>
     </div>
 
@@ -765,12 +738,20 @@
       <button id="btnInterfaceChangedClose" class="iface-alert-close" title="Скрыть">✕</button>
     </div>
 
-    <!-- Блок проблемных SKU: escalated + noViolation + failed -->
-    <div id="problemSkusBlock" class="problem-skus hidden">
-      <div class="problem-skus-header">
-        <span class="problem-skus-title">⚠ Проблемные SKU</span>
-        <button id="btnProblemSkusToggle" class="btn-icon-toggle" title="Свернуть/развернуть">▼</button>
+    <!-- 25.11 (фаза 2): итог прогона одной строкой. Прежний блок «Проблемные SKU»
+         (накопительный, по категориям) свёрнут в «Подробнее». -->
+    <section id="complaintRunSummary" class="opt-group run-summary hidden" aria-live="polite">
+      <div class="run-summary-row">
+        <span id="complaintRunSummaryText" class="run-summary-text"></span>
+        <span class="run-summary-actions">
+          <button id="btnComplaintRetryFailed" class="btn btn-small btn-primary hidden" type="button" data-help="Заменяет список жалоб SKU с ошибкой и запускает их заново.">Повторить неудавшиеся</button>
+          <button id="btnComplaintSummaryExport" class="btn btn-small" type="button" title="Скачать статусы SKU (CSV для Excel)">📥 Таблица</button>
+        </span>
       </div>
+      <details id="complaintRunDetails" class="run-summary-details">
+        <summary>Подробнее</summary>
+    <!-- Блок проблемных SKU: escalated + noViolation + failed (накопительно) -->
+    <div id="problemSkusBlock" class="problem-skus hidden">
       <div class="problem-skus-body">
         <div id="problemEscalatedWrap" class="problem-cat hidden">
           <div class="problem-cat-header">
@@ -810,22 +791,24 @@
         </div>
       </div>
     </div>
-
-    <!-- Блок ручной проверки для autostop-паузы и старых восстановленных сессий -->
-    <button id="btnFollowupShow" type="button" class="btn btn-small followup-show hidden" aria-controls="followupSection" aria-expanded="false" data-help="Показывает сохранённые обращения и их статусы. Ничего не отправляет.">Показать блок «Нужны доказательства»</button>
-    <section id="followupSection" class="opt-group hidden" aria-labelledby="followupTitle">
-      <div class="followup-section-head">
-        <div id="followupTitle" class="opt-group-title">Нужны доказательства</div>
-        <button id="btnFollowupClose" type="button" class="btn btn-small" aria-label="Закрыть блок Нужны доказательства" data-help="Только скрывает этот блок. Обращения сохраняются, работа бота продолжается.">Закрыть</button>
-      </div>
-      <div class="opt-group-body">
-        <p class="opt-row-note">Здесь сохранены прежние обращения и их статусы. Ozon может попросить ещё документы, отправку может понадобиться проверить, а обработанные вручную товары остаются для истории.</p>
-        <p class="opt-row-note">Если нужны файлы: откройте чат по ссылке, прочитайте ответ Ozon, добавьте новые документы и отметьте их в карточке. Нажмите «Отправить дополнение» после завершения очереди или «Стоп». Обычная пауза не разрешает досылку.</p>
-        <p class="opt-row-note">«Закрыть» только скрывает блок — обращения сохраняются. Чтобы вернуть его, нажмите «Показать блок» под прогрессом. Подробности: «Помощь» → «Дополнить обращение».</p>
-        <div id="followupList" class="followup-list"></div>
-        <p id="followupInfo" class="opt-row-note" role="status"></p>
-      </div>
+      </details>
     </section>
+
+    <!-- 25.11 (фаза 2): вместо карточек «Нужны доказательства» — одна свёрнутая
+         строка. Данные — router `supportGetReviewList`; без ответа блок скрыт. -->
+    <details id="complaintReviewSection" class="opt-group review-section hidden">
+      <summary class="opt-group-title"><span>Требуют проверки (<span id="complaintReviewCount">0</span>)</span></summary>
+      <div class="opt-group-body">
+        <p class="opt-row-note">Ответ Ozon по этим SKU неясен или Ozon просит файл. Очередь из-за них не останавливается. Откройте чат, если хотите проверить; при следующем запуске такие SKU пропускаются, пока вы не нажмёте «Подать снова».</p>
+        <div id="complaintReviewList" class="review-list"></div>
+        <div class="opt-actions-row">
+          <button id="btnReviewRequeue" class="btn btn-small btn-primary" type="button" data-help="Возвращает эти SKU в список жалоб и в очередь следующего запуска.">Подать снова</button>
+          <button id="btnReviewClear" class="btn btn-small btn-danger-sm" type="button" data-help="Считает эти SKU разобранными: они уберутся из блока и не будут поданы повторно. Жалобы в чатах Ozon и файлы не удаляются.">Очистить</button>
+          <span id="complaintReviewInfo" class="opt-row-note" role="status"></span>
+        </div>
+        <p id="complaintReviewBusyNote" class="opt-row-note hidden">«Подать снова», «Очистить» и «Дослать файлы» доступны после «Стоп» или окончания очереди.</p>
+      </div>
+    </details>
 
     <div id="complaintLimitGate" class="complaint-limit-gate hidden">
       <div class="limit-gate-body">
@@ -842,12 +825,17 @@
     </div>
 
     <!-- Лог -->
-    <div id="complaintLogSection" class="log-section">
+    <div id="complaintLogSection" class="log-section collapsed">
       <div class="log-header" id="complaintLogToggle">
         <span class="log-arrow">&#9660;</span> Лог <span id="complaintLogCount" class="badge-sm">0</span>
         <button id="btnCopyComplaintLog" class="btn-ghost-icon log-copy" title="Скопировать весь лог">&#128203;</button>
       </div>
       <div id="complaintLogContainer" class="log-body"></div>
+    </div>
+
+    <div class="opt-actions-row complaint-session-row">
+      <button id="btnComplaintClear" class="btn btn-small btn-danger-sm btn-clear-action" type="button" aria-describedby="complaintClearHint">Очистить сессию</button>
+      <span id="complaintClearHint" class="opt-row-note complaint-clear-hint">Очистка сессии доступна после остановки бота.</span>
     </div>
   </main>
 
